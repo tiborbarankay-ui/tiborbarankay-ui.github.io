@@ -1,2 +1,2 @@
-# TiborBarankay17.github.io
+# tiborbarankay-ui.github.io
 Website
