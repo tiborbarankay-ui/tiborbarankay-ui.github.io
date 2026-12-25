@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Tibor Barankay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="experience.html">Experience</a>
+  </nav>
+
+  <main>
+    <h1>Projects</h1>
+
+    <section class="entry" id="fir-filter">
+      <h2>64-Tap FIR Filter in Verilog</h2>
+      <p class="meta">Advanced Logic Design, Columbia University · Fall 2026 · Verilog, Design Compiler</p>
+      <!-- Replace this div with: <img src="images/fir-filter.jpg" alt="Description of the image"> -->
+      <div class="image-placeholder">Project photo</div>
+      <p>For my Advanced Logic Design course at Columbia, I designed a 64-tap, 16-bit FIR filter from the ASM charts all the way to synthesized, power-analyzed hardware. It takes in a sample every 10 ns (100 MS/s), runs its core on a separate, faster clock, and is checked against a 32-bit floating-point golden model.</p>
+      <p>The part I'm proudest of is how much the design changed once I started pushing on it. I built a 16-ALU datapath fed by single-port SRAM-style banks instead of shift registers, with a barrel rotator that steers coefficient banks to the right ALU for each sample. The rotator uses 1,024 2:1 muxes instead of the 3,840 that 16:1 muxes would need. Each ALU is a deeply pipelined multiply-accumulate unit: a radix-4 Booth multiplier, a carry-save compressor tree, and a carry-save accumulator, so the slow carry-propagate add only happens once per group of taps.</p>
+      <p>Most of the work was timing. Getting the core to close at a 2 ns clock in Design Compiler meant reading critical paths one at a time. I registered the controller outputs and addresses, switched to a one-hot FSM, duplicated control flags to cut fanout, and split the wide final adders into skewed slices. Crossing between the 100 MHz input clock and the faster core clock needed its own care: toggle-flag handshakes, two-flop synchronizers, and holding registers so multi-bit values never go through bit-by-bit synchronizers.</p>
+      <p>The gate-level debugging taught me the most. Simulating the synthesized netlist exposed problems that RTL never showed, like flops stuck at X because of reset behavior, and library timing checks that set the minimum clock pulse width.</p>
+      <p>In the end I cared about area and energy, not just speed. The figure of merit rewards throughput per unit of energy and area, and barely penalizes small accuracy loss. So I trimmed the datapath to the 16-bit output window and added a bias correction to cancel the truncation error. That cut the area from 0.75 mm² to 0.3 mm² while keeping the error at about 0.1% NRMSE.</p>
+    </section>
+
+    <section class="entry" id="project-2">
+      <h2>Project 2 Name</h2>
+      <p class="meta">Class or club · Dates · Tools used</p>
+      <!-- Replace this div with: <img src="images/project-2.jpg" alt="Description of the photo"> -->
+      <div class="image-placeholder">Project photo</div>
+      <p>What the project does, what you built, and how it turned out.</p>
+    </section>
+
+    <section class="entry" id="project-3">
+      <h2>Project 3 Name</h2>
+      <p class="meta">Class or club · Dates · Tools used</p>
+      <!-- Replace this div with: <img src="images/project-3.jpg" alt="Description of the photo"> -->
+      <div class="image-placeholder">Project photo</div>
+      <p>What the project does, what you built, and how it turned out.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/tiborbarankay-ui">GitHub</a>
+  </footer>
+</body>
+</html>
