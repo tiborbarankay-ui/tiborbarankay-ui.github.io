@@ -19,8 +19,7 @@
     <section class="entry" id="fir-filter">
       <h2>64-Tap FIR Filter in Verilog</h2>
       <p class="meta">Advanced Logic Design, Columbia University · Fall 2026 · Verilog, Design Compiler</p>
-      <!-- Replace this div with: <img src="images/fir-filter.jpg" alt="Description of the image"> -->
-      <div class="image-placeholder">Project photo</div>
+      <p class="highlights">100 MS/s · 2 ns core clock · 0.3 mm² (down from 0.75 mm²) · ~0.1% NRMSE</p>
       <p>For my Advanced Logic Design course at Columbia, I designed a 64-tap, 16-bit FIR filter from the ASM charts all the way to synthesized, power-analyzed hardware. It takes in a sample every 10 ns (100 MS/s), runs its core on a separate, faster clock, and is checked against a 32-bit floating-point golden model.</p>
       <p>The part I'm proudest of is how much the design changed once I started pushing on it. I built a 16-ALU datapath fed by single-port SRAM-style banks instead of shift registers, with a barrel rotator that steers coefficient banks to the right ALU for each sample. The rotator uses 1,024 2:1 muxes instead of the 3,840 that 16:1 muxes would need. Each ALU is a deeply pipelined multiply-accumulate unit: a radix-4 Booth multiplier, a carry-save compressor tree, and a carry-save accumulator, so the slow carry-propagate add only happens once per group of taps.</p>
       <p>Most of the work was timing. Getting the core to close at a 2 ns clock in Design Compiler meant reading critical paths one at a time. I registered the controller outputs and addresses, switched to a one-hot FSM, duplicated control flags to cut fanout, and split the wide final adders into skewed slices. Crossing between the 100 MHz input clock and the faster core clock needed its own care: toggle-flag handshakes, two-flop synchronizers, and holding registers so multi-bit values never go through bit-by-bit synchronizers.</p>
@@ -28,20 +27,44 @@
       <p>In the end I cared about area and energy, not just speed. The figure of merit rewards throughput per unit of energy and area, and barely penalizes small accuracy loss. So I trimmed the datapath to the 16-bit output window and added a bias correction to cancel the truncation error. That cut the area from 0.75 mm² to 0.3 mm² while keeping the error at about 0.1% NRMSE.</p>
     </section>
 
-    <section class="entry" id="project-2">
-      <h2>Project 2 Name</h2>
-      <p class="meta">Class or club · Dates · Tools used</p>
-      <!-- Replace this div with: <img src="images/project-2.jpg" alt="Description of the photo"> -->
-      <div class="image-placeholder">Project photo</div>
-      <p>What the project does, what you built, and how it turned out.</p>
+    <section class="entry" id="flight-computer">
+      <h2>Flight Computer PCB</h2>
+      <p class="meta">Columbia Space Initiative · Fall 2026 · In progress · Altium Designer</p>
+      <figure>
+        <img src="images/PCBPower.png" width="1712" height="1248" loading="lazy" alt="Altium schematic of the power module, with a buck converter circuit above an LDO circuit">
+        <figcaption>The power module schematic. A buck converter (TPS62933F) steps the 12 V input down to 5 V, and an LDO (TPS7A8300) then regulates the 5 V rail to 3.3 V.</figcaption>
+      </figure>
+      <p>I'm part of a team at Columbia Space Initiative designing the flight computer for a rocket. Each of us went through the schematic on our own, picking parts one at a time and checking that they work together (interfaces, voltage levels, and footprints), including an STM32F405 microcontroller, a high-g accelerometer, a LoRa radio, and GPS. We then compared our designs in team reviews and revised them. The design is organized into modules for power, the digital core, sensors, RF/GPS, and connectors, and it's now moving from schematic into full PCB layout in Altium.</p>
     </section>
 
-    <section class="entry" id="project-3">
-      <h2>Project 3 Name</h2>
-      <p class="meta">Class or club · Dates · Tools used</p>
-      <!-- Replace this div with: <img src="images/project-3.jpg" alt="Description of the photo"> -->
-      <div class="image-placeholder">Project photo</div>
-      <p>What the project does, what you built, and how it turned out.</p>
+    <section class="entry" id="uart-transmitter">
+      <h2>UART Transmitter on the DE10-Nano</h2>
+      <p class="meta">Fall 2026 · Verilog, Quartus Prime, Cyclone V FPGA</p>
+      <div class="media-row">
+        <figure class="portrait">
+          <video src="images/uart-demo.mp4" poster="images/uart-poster.jpg" controls muted playsinline preload="none" aria-label="Video of the DE10-Nano board running the UART transmitter"></video>
+          <figcaption>The transmitter running on the board.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/UARTim.png" width="1254" height="1082" loading="lazy" alt="Serial terminal showing the line Hello, DE10! received nine times">
+          <figcaption>The message received in a serial terminal.</figcaption>
+        </figure>
+      </div>
+      <p>A UART transmitter written in Verilog and running on a DE10-Nano FPGA board. A 5-state state machine sends 8N1 serial frames at 115,200 baud, and a counter divides the board's 50 MHz clock down to 434 cycles per bit so the timing matches the baud rate. I worked through the Quartus project, set the pin assignments and clock constraint, programmed the board over JTAG, and checked the output by reading the message in a serial terminal through a 3.3 V USB-serial adapter wired to the GPIO header. It was my first design that I took from simulation onto real hardware, and debugging it on the board taught me things the testbench never showed.</p>
+    </section>
+
+    <section class="entry" id="simon-says">
+      <h2>Simon Says Game</h2>
+      <p class="meta">January 2026 – April 2026 · C++, Arduino</p>
+      <figure>
+        <video src="images/simon-says-demo.mp4" poster="images/simon-says-poster.jpg" controls playsinline preload="none" aria-label="Video of the finished Simon Says game being played"></video>
+        <figcaption>Playing the finished game.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/simon-says-breadboard.jpg" width="1400" height="1016" loading="lazy" alt="Breadboard with four touch sensors and four LEDs wired to an Arduino">
+        <figcaption>The breadboard version, with touch sensors and LEDs.</figcaption>
+      </figure>
+      <p>A version of the classic memory game built on an Arduino. The player has to repeat a pattern that gets longer and faster at each level, so the code is a state machine that handles the sequence, the player's input, and timing at every step. The hardest part was getting the real-time timing reliable enough that levels advanced and errors were caught consistently. It was my first full hardware and firmware project and the one that got me interested in digital design.</p>
     </section>
   </main>
 

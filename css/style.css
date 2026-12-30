@@ -49,17 +49,51 @@ nav a[aria-current="page"] {
   color: #666;
 }
 
-.entry img {
-  max-width: 100%;
+.highlights {
+  font-weight: 600;
+}
+
+.entry img,
+.entry video {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-.image-placeholder {
-  display: grid;
-  place-items: center;
-  height: 300px;
+.entry .logo {
+  width: 110px;
+  margin-bottom: 1rem;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
   color: #666;
-  background: #eee;
+}
+
+/* Side-by-side media, stacked on phones */
+.media-row {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem;
+}
+
+.media-row figure {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .media-row {
+    grid-template-columns: 1fr;
+  }
+
+  .media-row .portrait {
+    max-width: 300px;
+  }
 }
 
 footer {
